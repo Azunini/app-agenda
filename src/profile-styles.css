@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+/* PROFILE CONTAINER */
+.profile-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-height: calc(100vh - 4rem);
+    /* deja espacio debajo del header */
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    border: 2px solid black;
+}
+
+.cont-button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.cont-button button:hover {
+    background-color: rgb(50, 39, 133);
+}
+
+/* PANEL IZQUIERDO */
+.left {
+    width: 15%;
+    background-color: rgb(66, 52, 166);
+    border-right: 2px solid black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2rem;
+    box-sizing: border-box;
+}
+
+/* PANEL DERECHO */
+.right {
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-y: auto;
+    /* mantiene scroll si hay mucho contenido */
+    box-sizing: border-box;
+}
+
+.left p {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 1rem;
+    font-style: italic;
+}
+
+.profile-img {
+    width: 70px;
+    height: 70px;
+    border: 2px solid black;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+}
+
+/* botones del panel */
+.btn-panel {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-panel .cont-icon img {
+  width: 24px;
+  margin-right: 0.5rem;
+}
+
+.btn-panel.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+}
+
+
+.btn-panel img {
+    width: 35%;
+}
+
+.btn-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cont-icon {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 50%;
+    height: 100%;
+}
+
+.cont-txt {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 50%;
+    height: 100%;
+    font-weight: bold;
+}
+
+
+/* Panel reducido en pantallas pequeñas */
+@media (max-width: 840px) {
+  .right {
+    width: 85%;
+  }
+  .left.panel {
+    width: 15%; /* solo suficiente para los íconos */
+  }
+
+  .left.panel p, /* nombre de usuario */
+  .btn-panel .cont-txt { /* texto de los botones */
+    display: none; /* ocultar el texto */
+  }
+
+  .btn-panel {
+    justify-content: center; /* centrar iconos */
+    padding: 0.5rem 0;
+  }
+
+  .profile-img {
+    width: 50px; /* reducir tamaño de imagen si hace falta */
+    height: 50px;
+  }
+  .cont-icon{
+    width: 100%;
+    justify-content: center;
+  }
+  .cont-button {
+    gap: 1rem; /* ajustar espacio entre botones */
+  }
+}
+
+

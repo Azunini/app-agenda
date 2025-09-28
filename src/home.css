@@ -1,0 +1,55 @@
+.home-content {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color), #1d1d1d);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 2rem 2rem 2rem;
+  gap: 2rem;
+}
+
+/* Títulos */
+.home-content h1 {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Texto */
+.home-content p {
+  max-width: 800px;
+  color: rgb(200, 200, 200);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+/* Botón */
+.btn-started {
+  width: 16rem;
+  height: 4rem;
+  background: linear-gradient(135deg, var(--violet-button), rgb(90, 70, 200));
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-started:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  /* cambio el orden para generar un efecto en el boton */
+  background: linear-gradient(135deg, rgb(70, 50, 180), var(--violet-button));
+}
+
+.btn-started:active {
+  transform: translateY(0);
+  box-shadow: none;
+}

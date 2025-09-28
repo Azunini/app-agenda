@@ -1,0 +1,404 @@
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  /* quita el subrayado */
+  color: inherit;
+  /* toma el color del contenedor, ej: blanco */
+  font-weight: normal;
+  /* opcional, quita negrita si aplica */
+}
+
+html {
+  box-sizing: border-box;
+  font-size: 16px;
+  font-family: sans-serif;
+  height: 100%;
+  overflow-x: hidden;
+  /* evita scroll horizontal innecesario */
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: inherit;
+}
+
+
+/* --- VARIABLES --- */
+
+:root {
+  --primary-color: rgb(20, 20, 20);
+  --content-color: rgb(72, 79, 184);
+  --opacity-black-color: rgba(0, 0, 0, 0.8);
+  --green-button: rgb(48, 154, 73);
+  --violet-button: rgb(50, 39, 133);
+}
+
+/* --- HEADER --- */
+header {
+  display: flex;
+  padding: 0px 1rem 0px 2rem;
+  height: 4rem;
+  background-color: rgb(20, 20, 20);
+  color: aliceblue;
+  font-weight: bold;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* --- RESPONSIVE DESIGN MENU ---  */
+/* MOBILE-MENU */
+
+.btn-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 3rem;
+  width: 3rem;
+  font-size: 3rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-menu:hover {
+  color: rgb(36, 110, 208);
+}
+
+.btn-menu:active {
+  color: rgb(18, 84, 170);
+}
+
+.menu-nav {
+  display: flex;
+  justify-content: space-around;
+  top: -100%;
+  left: -100vw;
+  width: 2rem;
+}
+
+/* Menu que se esconde */
+.menu-container {
+  display: flex;
+  justify-content: space-around;
+  position: absolute;
+  top: 4rem;
+  left: 0;
+  width: 100%;
+  height: 30vh;
+  background-color: var(--opacity-black-color);
+  flex-direction: column;
+  align-items: center;
+
+  transform: translateX(-100%);
+  /* fuera de pantalla */
+  opacity: 0;
+  /* invisible */
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+  /* evita clics cuando está oculto */
+  visibility: collapse;
+}
+
+/* estado visible (activo) */
+.menu-container.active {
+  visibility: visible;
+  display: flex;
+  justify-content: space-around;
+  transform: translateX(0);
+  /* entra */
+  opacity: 1;
+  pointer-events: auto;
+  /* vuelve a ser clickeable */
+}
+
+/* LINKS */
+.nav-link {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  font-weight: bold;
+  font-size: 2rem;
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: rgb(27, 116, 188);
+}
+
+.nav-link.active {
+  color: rgb(34, 71, 183);
+  font-weight: bold;
+}
+
+.btn-logout {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-logout:hover {
+  color: red;
+}
+
+/* -- DESKTOP MENU --*/
+@media (min-width: 1024px) {
+  .btn-menu {
+    display: none;
+  }
+
+  .dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .dropdown span:hover {
+    color: rgb(34, 78, 159);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .dropdown-menu {
+    display: none;
+    /* oculto por defecto */
+    position: absolute;
+    /* se posiciona respecto a .dropdown */
+    top: 114%;
+    /* justo debajo del título */
+    background-color: var(--primary-color);
+    flex-direction: column;
+    min-width: 100px;
+    right:0;
+  }
+
+  .dropdown:hover .dropdown-menu {
+    display: flex;
+    /* se muestra al hover */
+  }
+
+  .menu-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* que se alinee a la derecha */
+    height: 100%;
+    width: 100%;
+    /* que se ajuste al contenido */
+    left: 1rem;
+    /* 🔑 resetea el desplazamiento */
+    top: 0;
+    /* 🔑 resetea el desplazamiento */
+    /* border: 1px solid #fff; */
+  }
+
+  .menu-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    background: none;
+    gap: 1rem;
+    /* 👇 resetear mobile */
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    /* 🔑 esto faltaba */
+    position: static;
+    width: auto;
+    /* 🔑 evita que se expanda todo el ancho */
+    height: auto;
+    /* 🔑 evita que se "coma" el header */
+
+    /* border: 1px solid #fff; */
+  }
+
+  /* links desktop */
+  .nav-link,
+  span {
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+  }
+  /* Cosas del dropdown */
+  .link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    width: 100px;
+  }
+
+  .link img {
+    width: 30px;
+  }
+
+  /* BOTONES EN LOGUEADO */
+  .profile:hover {
+    background-color: rgb(50, 39, 133);
+  }
+
+  .btn-logout:hover {
+    background-color: rgb(119, 25, 36);
+  }
+}
+
+/* -- BODY -- */
+h1 {
+  text-align: center;
+  width: 100%;
+  padding: 1rem;
+  color: aliceblue;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+  display: flex;
+  justify-content: center;
+  background-color: var(--content-color);
+  color: aliceblue;
+  font-size: 1.2rem;
+  padding-top: 4rem;
+  /* altura del header */
+  min-height: calc(100vh - 4rem);
+  width: 100%;
+  box-sizing: border-box;
+
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+}
+
+
+/* -- FOOTER -- */
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 4rem;
+  color: aliceblue;
+  background-color: black;
+  position: relative;
+}
+
+
+
+/* -- LOGIN/ SIGNUP -- */
+
+.form-signup {
+  height: 550px;
+  width: 400px;
+}
+
+.form-login {
+  height: 450px;
+  width: 400px;
+}
+
+.form-container {
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(44, 43, 43);
+  background-color: rgb(247, 247, 247);
+  color: black;
+  border-radius: 10px;
+}
+
+.form-container h2 {
+  position: relative;
+  top: -20px;
+  display: block;
+  padding: 2rem;
+  width: 100%;
+  text-align: center;
+  height: auto;
+}
+
+.form-container input {
+  display: block;
+  width: 300px;
+  height: 1.5rem;
+  margin-bottom: 2rem;
+  border: none;
+  border-bottom: 1.5px solid gray;
+}
+
+.btn-form {
+  height: 30px;
+  width: 300px;
+  background-color: var(--green-button);
+  border: none;
+  border-radius: 5px;
+  color: aliceblue;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.btn-form:hover {
+  background-color: rgb(35, 112, 53);
+}
+
+.final-msg {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2rem;
+  font-size: .9rem;
+}
+
+.form-container a {
+  color: blueviolet;
+  cursor: pointer;
+}
+
+.error-msg {
+  color: red;
+  font-weight: bold;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.success-msg {
+  color: rgb(60, 172, 23);
+  font-weight: bold;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.inp-birthdate {
+  color: #303030;
+}
+
+.logo-img {
+  width: 60px;
+  padding: 5px;
+}
