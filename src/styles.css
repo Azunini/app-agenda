@@ -145,6 +145,7 @@ header {
   font-weight: bold;
 }
 
+/* BOTONES DEL HEADER */
 .btn-logout {
   background: none;
   border: none;
@@ -155,6 +156,28 @@ header {
 
 .btn-logout:hover {
   color: red;
+}
+
+.link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  width: 100px;
+  margin-left: -1rem;
+}
+
+.link img {
+  width: 30px;
+}
+
+/* BOTONES EN LOGUEADO */
+.profile:hover {
+  background-color: rgb(50, 39, 133);
+}
+
+.btn-logout:hover {
+  background-color: rgb(119, 25, 36);
 }
 
 /* -- DESKTOP MENU --*/
@@ -186,7 +209,7 @@ header {
     background-color: var(--primary-color);
     flex-direction: column;
     min-width: 100px;
-    right:0;
+    right: 0;
   }
 
   .dropdown:hover .dropdown-menu {
@@ -242,6 +265,7 @@ header {
     justify-content: center;
     margin-right: 1rem;
   }
+
   /* Cosas del dropdown */
   .link {
     display: flex;
@@ -256,10 +280,6 @@ header {
   }
 
   /* BOTONES EN LOGUEADO */
-  .profile:hover {
-    background-color: rgb(50, 39, 133);
-  }
-
   .btn-logout:hover {
     background-color: rgb(119, 25, 36);
   }
