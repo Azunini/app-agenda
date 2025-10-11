@@ -16,7 +16,9 @@ root.render(
   /* StrictMode es un "modo estricto" que ayuda a detectar errores potenciales
     en desarrollo */
   <AuthProvider>
-    <App></App>
+    <Router>
+      <App></App>
+    </Router>
   </AuthProvider>
 );
 
