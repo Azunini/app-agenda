@@ -35,7 +35,7 @@ const Signup = () => {
 
       // guardo los datos en firestore.
 
-      await setDoc(doc(db, "USERS", user.uid),{
+      await setDoc(doc(db, "users", user.uid),{
         UserID: user.uid,
         name,
         lastname,

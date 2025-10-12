@@ -19,11 +19,11 @@ const Settings = ({ onProfileUpdate }) => {
     const fetchProfile = async () => {
       if (!user) return;
       try {
-        const docRef = doc(db, "USERS", user.uid);
+        const docRef = doc(db, "users", user.uid);
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {
           const data = docSnap.data();
-          setProfileUrl(data.PhotoUrl || "#");
+          setProfileUrl(data.profilePhoto || "#");
           setName(data.name || "");
           setLastname(data.lastname || "");
           setBirthdate(data.birthdate || "");

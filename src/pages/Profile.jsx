@@ -22,7 +22,7 @@ const Profile = () => {
     if (!user) return;
 
     const fetchProfileImage = async () => {
-      const docRef = doc(db, "USERS", user.uid);
+      const docRef = doc(db, "users", user.uid);
       const docSnap = await getDoc(docRef);
       if (docSnap.exists() && docSnap.data().PhotoUrl) {
         setProfileUrl(docSnap.data().PhotoUrl);

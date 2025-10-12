@@ -49,12 +49,12 @@ const BaseCard = () => {
     e.preventDefault(); // evita recargar la página}
 
     try {
-      await addDoc(collection(db, "TASKS"), {
+      await addDoc(collection(db, "tasks"), {
         title,
         date: Timestamp.fromDate(new Date(date)),
         description,
         createAt: Timestamp.now(),
-        UserID: user.uid, //vinculamos la tarea al usuario
+        userID: user.uid, //vinculamos la tarea al usuario
       });
 
       alert("Task saved successfully!");

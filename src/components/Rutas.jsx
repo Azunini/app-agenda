@@ -12,6 +12,7 @@ import PublicRoute from "./PublicRoute.jsx";
 const Rutas = () => {
   return (
     <div>
+      
         <Routes>
           {/* Aqui se cargara el layout principal asi que es ruta padre */}
           <Route path="/" element={<Layout />}>
@@ -36,6 +37,7 @@ const Rutas = () => {
             <Route path="*" element={<Error />} />
           </Route>
         </Routes>
+      
     </div>
   );
 };

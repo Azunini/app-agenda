@@ -18,13 +18,13 @@ const TaskList = () => {
   const [tasks, setTasks] = useState([]);
   // Estado para manejar el "cargando..."
   const [loading, setLoading] = useState(true);
-  
-  //Funcion para elminar tarea
+
+  //Funcion para eliminar tarea
   const deleteTask = async (taskId) => {
     const ok = window.confirm("¿Seguro querés eliminar esta tarea?");
     if (!ok) return;
     try {
-      await deleteDoc(doc(db, "TASKS", taskId));
+      await deleteDoc(doc(db, "tasks", taskId));
       console.log("Tarea eliminada: ", taskId);
 
       // actualizamos estado local para que desaparezca sin recargar
@@ -42,9 +42,10 @@ const TaskList = () => {
       try {
         // Creamos un query filtrando solo las tareas del usuario
         const getUserTasks = query(
-          collection(db, "TASKS"),
-          where("UserID", "==", user.uid)
+          collection(db, "tasks"), // colección en minúscula si tu base se llama "tasks"
+          where("userID", "==", user.uid) // debe coincidir EXACTAMENTE con el campo del documento
         );
+
         // Obtiene todos los documentos de la colección "task"
         const querySnapshot = await getDocs(getUserTasks);
         // Mapeamos cada documento a un objeto con su id y datos
@@ -84,16 +85,17 @@ const TaskList = () => {
             >
               x
             </button>
-               <p className="task-date">
-            {/* Convertimos la fecha de Firebase a formato legible */}
-            {task.date?.toDate().toLocaleDateString("es-ES")}
-          </p>
+            <p className="task-date">
+              {/* Convertimos la fecha de Firebase a formato legible */}
+              {task.date?.toDate().toLocaleDateString("es-ES")}
+            </p>
           </div>
           <h3>{task.title}</h3>
-          <textarea className="task-description" readOnly>
-                 {task.description}
-          </textarea>
-     
+          <textarea
+            className="task-description"
+            readOnly
+            value={task.description}
+          />
         </div>
       ))}
     </div>

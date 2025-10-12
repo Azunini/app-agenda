@@ -15,11 +15,11 @@ const root = createRoot(document.getElementById("root"));
 root.render(
   /* StrictMode es un "modo estricto" que ayuda a detectar errores potenciales
     en desarrollo */
-  <AuthProvider>
-    <Router>
+  <Router>
+    <AuthProvider>
       <App></App>
-    </Router>
-  </AuthProvider>
+    </AuthProvider>
+  </Router>
 );
 
 /*
